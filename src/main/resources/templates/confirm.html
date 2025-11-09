@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Booking Confirmation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('/bus-image.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 450px;
+            margin: 60px auto;
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #27ae60;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 16px;
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+
+        .details {
+            background: #f7f7f7;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .details p {
+            margin: 8px 0;
+        }
+
+        h3 {
+            text-align: center;
+            color: #34495e;
+            margin-top: 20px;
+        }
+
+        .emoji {
+            font-size: 22px;
+            margin-left: 5px;
+        }
+
+        .btn-home {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            margin-top: 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-home:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Booking Confirmed ✅</h1>
+
+    <div class="details">
+        <p><strong>Passenger Name:</strong> <span th:text="${booking.passengerName}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${booking.email}"></span></p>
+        <p><strong>Phone:</strong> <span th:text="${booking.phone}"></span></p>
+        <p><strong>From:</strong> <span th:text="${booking.from_place}"></span></p>
+        <p><strong>To:</strong> <span th:text="${booking.to_place}"></span></p>
+        <p><strong>Date:</strong> <span th:text="${booking.date}"></span></p>
+        <p><strong>DataOfBreth:</strong> <span th:text="${booking.dataOfBreth}"></span></p>
+    </div>
+
+    <h3>Thank you for booking <span class="emoji">🚍</span></h3>
+
+    <a th:href="@{/home}" class="btn-home">Back to Home</a>
+</div>
+</body>
+</html>

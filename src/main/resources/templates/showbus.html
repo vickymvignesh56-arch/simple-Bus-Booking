@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Show Bus</title>
+    <style>
+
+
+      .bus-container {
+          display: flex;           /* horizontal row layout */
+          justify-content: center; /* center horizontally */
+          gap: 20px;               /* buses arasula space */
+          margin-top: 20px;
+      }
+
+
+      .bus {
+          border: 2px solid black; /* black border */
+          padding: 10px;
+          width: 300px;            /* image width */
+
+      }
+
+  button {
+  background-color: yellow;
+  color: black;
+  border: 1px solid black;
+  padding: 5px 10px;
+  cursor: pointer;
+  display: block;
+  margin-left: auto;
+  margin-right: 0;
+  margin: 10px auto 0 auto;
+}
+
+
+    </style>
+
+
+
+
+
+</head>
+<body>
+
+<h1 style="color:red">Bus List Page</h1>
+
+<form th:action="@{/booking}" th:object="${booking}" method="post">
+<div class="bus-container">
+    <div class="bus">
+        <a th:href="@{/booking}">
+            <img src="firstimage.jpg" alt="first bus of Image" width="300" height="200">
+        </a>
+        <p>BusNo   :1</p>
+        <p>Ac      : Ac Bus</p>
+        <p>capacity:45</p>
+        <p>price   :100</p>
+        <a th:href="@{/booking}">
+            <button>Booking</button>
+        </a>
+    </div>
+
+    <div class="bus">
+        <a th:href="@{/booking}">
+            <img src="sec-imge.jpg" alt="second bus of Image" width="300" height="200">
+        </a>
+        <p>BusNo   :2</p>
+        <p>Ac      :Ac Bus</p>
+        <p>capacity:40</p>
+        <p>price   :120</p>
+        <a th:href="@{/booking}">
+            <button>Booking</button>
+        </a>
+
+
+    </div>
+
+    <div class="bus">
+        <a th:href="@{/booking}">
+            <img src="three-imge.jpg" alt="third bus of Image" width="300" height="200">
+        </a>
+        <p>BusNo   :3</p>
+        <p>Ac      :Non-Ac Bus</p>
+        <p>capacity:48</p>
+        <p>price   :150</p>
+        <a th:href="@{/booking}">
+            <button>Booking</button>
+        </a>
+    </div>
+</div>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Booking Bus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('/bus-image.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+           background-image: url('/bus-imge.jpg');
+             background-repeat: no-repeat;
+             background-position: center;
+           height: 100vh;
+          margin: 0;
+
+
+           }
+
+        .container {
+            width: 400px;
+            margin: 60px auto;
+            background: #ffffffcc;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+            color: #34495e;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.6);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #27ae60;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #219150;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Booking Details</h1>
+
+    <form th:action="@{/confirm}" th:object="${booking}" method="post">
+        <label>Passenger Name:</label>
+        <input type="text" th:field="*{passengerName}" required>
+
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required>
+
+        <label>Phone:</label>
+        <input type="number" th:field="*{phone}" required>
+
+        <label>Age:</label>
+        <input type="number" th:field="*{age}" required>
+
+        <label>From:</label>
+        <input type="text" th:field="*{from_place}" required>
+
+        <label>To:</label>
+        <input type="text" th:field="*{to_place}" required>
+
+        <label>Date:</label>
+        <input type="date" th:field="*{date}" required>
+
+        <label>dataOfBreth:</label>
+        <input type="date" th:field="*{dataOfBreth}" required>
+
+            <button type="submit">Confirm Booking</button>
+
+
+    </form>
+</div>
+</body>
+</html>

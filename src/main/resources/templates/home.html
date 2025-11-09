@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Bus Booking</title>
+    <style>
+        body {
+          background-image: url('/bus-imge.jpg');
+          background-size: cover;
+          background-repeat: no-repeat;
+          background-position: center;
+          height: 100vh;
+          margin: 0;
+        }
+        h1 {
+          color: red;
+          text-align: center;
+          padding-top: 50px;
+        }
+  .center-link {
+      display: block;
+      text-align: center;
+      margin-top: 350px;
+      font-size: 25px;
+      color: white;
+      font-family : bold;
+
+}
+    </style>
+</head>
+<body>
+<h1>Welcome to Bus Booking Home Page</h1>
+<a th:href="@{/showbus}" class="center-link">Go to Show Bus Page</a>
+</body>
+</html>
